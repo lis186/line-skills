@@ -6,7 +6,7 @@ compatibility: Needs Node.js 22+; preview needs Chrome or Chromium; validate.sh 
 metadata:
   author: lis186
   version: "1.0.2"
-  repository: https://github.com/lis186/line-flex-message-skill
+  repository: https://github.com/lis186/line-skills
 ---
 
 # LINE Flex Message
