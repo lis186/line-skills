@@ -1,0 +1,15 @@
+Source commit: bc6571200f91f6be117125bb020d4372cae37462
+✔ hostile values stay inert (device=null, annotate=false) (2.304321ms)
+✔ hostile values stay inert (device=null, annotate=true) (0.432323ms)
+✔ hostile values stay inert (device=ios, annotate=false) (0.659509ms)
+✔ hostile values stay inert (device=ios, annotate=true) (0.322613ms)
+✔ escaped text still shows as text (0.247605ms)
+✔ no property of any component can inject markup (26.797545ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38.887371

@@ -1,0 +1,4 @@
+Source commit: bc6571200f91f6be117125bb020d4372cae37462
+PASS: area-count mutation detected (21 areas wrongly accepted by mutated checker)
+PASS: redirect-policy mutation detected by transport contract
+probes=2 pass=2 fail=0; original files unchanged

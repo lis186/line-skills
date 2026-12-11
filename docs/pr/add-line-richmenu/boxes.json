@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "bc6571200f91f6be117125bb020d4372cae37462",
+  "calibration": "unmeasured; geometric estimate only",
+  "origin": "top-left of expanded menu image",
+  "units": "pt (CSS px)",
+  "width": 430,
+  "imageHeight": 289.99199999999996,
+  "chatBarHeight": 50,
+  "height": 340,
+  "areas": [
+    {
+      "index": 1,
+      "path": "/areas/0",
+      "x": 0,
+      "y": 0,
+      "width": 143.27599999999998,
+      "height": 144.99599999999998
+    },
+    {
+      "index": 2,
+      "path": "/areas/1",
+      "x": 143.27599999999998,
+      "y": 0,
+      "width": 143.27599999999998,
+      "height": 144.99599999999998
+    },
+    {
+      "index": 3,
+      "path": "/areas/2",
+      "x": 286.55199999999996,
+      "y": 0,
+      "width": 143.44799999999998,
+      "height": 144.99599999999998
+    },
+    {
+      "index": 4,
+      "path": "/areas/3",
+      "x": 0,
+      "y": 144.99599999999998,
+      "width": 143.27599999999998,
+      "height": 144.99599999999998
+    },
+    {
+      "index": 5,
+      "path": "/areas/4",
+      "x": 143.27599999999998,
+      "y": 144.99599999999998,
+      "width": 143.27599999999998,
+      "height": 144.99599999999998
+    },
+    {
+      "index": 6,
+      "path": "/areas/5",
+      "x": 286.55199999999996,
+      "y": 144.99599999999998,
+      "width": 143.44799999999998,
+      "height": 144.99599999999998
+    }
+  ],
+  "warnings": []
+}
