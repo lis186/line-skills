@@ -72,7 +72,9 @@ The implementation-time attempt on source later committed as bc65712 failed with
 
 `node skills/line-richmenu/scripts/preview.mjs skills/line-richmenu/references/templates/six-grid.json --image docs/pr/1/menu-fixture.png --out docs/pr/1/preview.png --boxes docs/pr/1/boxes.json`
 
-Current result: **exit 2**, exact output `preview=error reason=Chrome exited or pipe failed` ([preview.log](preview.log)). No PNG was produced: dimensions, bytes and visual inspection are unavailable. PNG capture remains **not completed in this sandbox**. No Chrome flags weakening its sandbox were added; no reviewer PNG was copied. The external reviewer reported a successful capture, but that artifact is not evidence produced by this run.
+Sandboxed result at that time: **exit 2**, exact output `preview=error reason=Chrome exited or pipe failed` ([preview.log](preview.log)); no PNG was produced in the sandbox.
+
+**Update 2026-12-12 18:05 Taipei (outside the agent sandbox):** the same command was rerun at `ea26b9666e2c6377d74e1f7b82f8c73809cf067a` and succeeded: **exit 0**, [preview.png](preview.png) written, PNG 1290×1020, 25803 bytes, sha256 `724ab1cdecbc00ce08bae3613e17db90337d7cf4dc9e1cf1dd609874d642b86c`. The regenerated `boxes.json` is byte-identical to the committed one. Visual inspection: six coloured cells in a 2×3 grid with numbered badges 1–6, and the chat bar at the bottom with a keyboard icon and 「選單 ▼」. No Chrome flags were added or changed; the PNG was produced by `preview.mjs` itself. Earlier sandboxed failures are kept above as history. See the appended section of [preview.log](preview.log). PNG capture is **completed**.
 
 The failed capture deletes boxes before Chrome runs, so geometry was regenerated separately at the same tested SHA using `node skills/line-richmenu/scripts/preview.mjs skills/line-richmenu/references/templates/six-grid.json --boxes-only docs/pr/1/boxes.json` (exit 0, [boxes.log](boxes.log)). [boxes.json](boxes.json) is unmodified command output; attribution is in the log. It has six areas, 430pt width, ~289.992pt image height, assumed 50pt bar and total CSS height 340. [menu-fixture.png](menu-fixture.png) is a synthetic input, not a screenshot. No real-device calibration or accuracy is claimed.
 
@@ -96,4 +98,4 @@ Push to `origin add-line-richmenu` was attempted; exact result and exit code are
 
 ## WAITING FOR APPROVAL
 
-On a machine supporting Chrome and loopback sockets, generate and inspect the missing preview PNG and run unrestricted `npm test`; do not treat 58 skipped cases as passing. Publish the local evidence commits when network access is available and update the existing draft PR description. Owner merge decision remains pending after these fixes; this run never merges or marks the PR ready.
+Update 2026-12-12 (outside the sandbox, at `ea26b9666e2c6377d74e1f7b82f8c73809cf067a`): preview PNG generated, inspected and committed ([preview.png](preview.png)); unrestricted `npm test` passes **382 tests, 382 pass, 0 fail, 0 skipped** ([unrestricted-outside-sandbox.log](unrestricted-outside-sandbox.log)). The evidence commits are on `origin/add-line-richmenu`. The draft PR description has not been updated remotely. Owner merge decision is pending after Claude's second review; nothing here merges or marks the PR ready.
