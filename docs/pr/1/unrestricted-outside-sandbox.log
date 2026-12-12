@@ -1,0 +1,15 @@
+Unrestricted npm test outside the agent sandbox, 2026-12-12 Taipei, by 大總管
+Source commit: ea26b9666e2c6377d74e1f7b82f8c73809cf067a (working tree adds only docs/pr/1 evidence files)
+Command: npm test
+Exit code: 0
+Tail:
+✔ after a passing run, a rerun on input that is not JSON leaves no out file behind (63.173944ms)
+✔ an out path that is not a regular file (/dev/null) is left alone and validation runs (60.678788ms)
+ℹ tests 382
+ℹ suites 0
+ℹ pass 382
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2930.572887

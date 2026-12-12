@@ -1,0 +1,23 @@
+Historical note: verbatim git diff output below retains former evidence paths; current evidence is under docs/pr/1/.
+Source commit: 5f0793accb7c8495889cc2f921600d7ab4258eb9
+Command: git diff --stat bc65712 HEAD
+ docs/pr/add-line-richmenu/EVIDENCE.md      |  95 +++++++
+ docs/pr/add-line-richmenu/PR.md            |  11 +
+ docs/pr/add-line-richmenu/baseline.log     |  20 ++
+ docs/pr/add-line-richmenu/boxes.json       |  61 +++++
+ docs/pr/add-line-richmenu/boxes.log        |   2 +
+ docs/pr/add-line-richmenu/break-proof.log  |   4 +
+ docs/pr/add-line-richmenu/detailed.log     | 395 +++++++++++++++++++++++++++++
+ docs/pr/add-line-richmenu/diff-check.log   |   1 +
+ docs/pr/add-line-richmenu/final.log        |  17 ++
+ docs/pr/add-line-richmenu/golden-diff.log  |   1 +
+ docs/pr/add-line-richmenu/golden.log       | 310 ++++++++++++++++++++++
+ docs/pr/add-line-richmenu/image.log        |  11 +
+ docs/pr/add-line-richmenu/menu-fixture.png | Bin 0 -> 23966 bytes
+ docs/pr/add-line-richmenu/preview.log      |   2 +
+ docs/pr/add-line-richmenu/security.log     |  15 ++
+ docs/pr/add-line-richmenu/skip.log         |   2 +
+ docs/pr/add-line-richmenu/sync.log         |   2 +
+ 17 files changed, 949 insertions(+)
+
+Exit code: 0

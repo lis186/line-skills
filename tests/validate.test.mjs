@@ -1,5 +1,9 @@
 // validate.sh against a local fake api.line.me.
-import { test, afterEach } from 'node:test';
+import { test as nodeTest, afterEach } from 'node:test';
+// Explicit opt-out for managed sandboxes that prohibit even loopback listen().
+const test = process.env.LINE_TEST_NO_LISTEN === '1'
+  ? (name, fn) => nodeTest(name, { skip: 'not run in sandbox (loopback server suite)' }, fn)
+  : nodeTest;
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createServer } from 'node:http';

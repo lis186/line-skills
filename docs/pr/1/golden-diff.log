@@ -1,0 +1,4 @@
+Source commit: 5f0793accb7c8495889cc2f921600d7ab4258eb9
+Command: git diff --stat db1df48 -- tests/data/golden
+
+Exit code: 0

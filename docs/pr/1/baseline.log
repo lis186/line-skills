@@ -1,0 +1,20 @@
+Source commit: db1df4863a6df233e7121252a9c2aba2bfb01942 (clean baseline before changes)
+npm notice run test
+npm notice run node --test tests/*.test.mjs
+✔ tests/golden.test.mjs (259.804211ms)
+✔ tests/security.test.mjs (157.782ms)
+✖ tests/validate.test.mjs (228.321818ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.677127
+
+✖ failing tests:
+
+test at tests/validate.test.mjs:1:1
+✖ tests/validate.test.mjs (228.321818ms)
+  'test failed'

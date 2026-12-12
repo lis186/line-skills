@@ -1,0 +1,21 @@
+// Mutation probes: verify that independent checks detect intentionally broken copies.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { checkAreas } from '../skills/line-richmenu/scripts/check-areas.mjs';
+import { validateObject } from '../shared/line-api.mjs';
+const source = readFileSync(new URL('../skills/line-richmenu/scripts/check-areas.mjs', import.meta.url), 'utf8');
+const menu = JSON.parse(readFileSync(new URL('../skills/line-richmenu/references/templates/single-banner.json', import.meta.url)));
+const many = { ...menu, areas: Array(21).fill(menu.areas[0]) };
+assert.ok(checkAreas(many).issues.some(i => i.includes('20')));
+const mutated = source.replace('menu.areas.length > 20', 'menu.areas.length > 200');
+assert.notEqual(source, mutated);
+const broken = await import(`data:text/javascript;base64,${Buffer.from(mutated).toString('base64')}`);
+assert.equal(broken.checkAreas(many).issues.some(i => i.includes('20')), false);
+console.log('PASS: area-count mutation detected (21 areas wrongly accepted by mutated checker)');
+const api = readFileSync(new URL('../shared/line-api.mjs', import.meta.url), 'utf8');
+const brokenApi = await import(`data:text/javascript;base64,${Buffer.from(api.replace("redirect: 'error'", "redirect: 'follow'")).toString('base64')}`);
+const probe = fn => fn(menu, 'fake-token', { fetcher: async (_url, opts) => { assert.equal(opts.redirect, 'error'); return new Response('{}', { status: 200 }); } });
+assert.equal((await probe(validateObject)).valid, 'yes');
+assert.equal((await probe(brokenApi.validateObject)).valid, 'error');
+console.log('PASS: redirect-policy mutation detected by transport contract');
+console.log('probes=2 pass=2 fail=0; original files unchanged');

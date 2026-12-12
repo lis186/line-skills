@@ -1,0 +1,6 @@
+Source commit: 5f0793accb7c8495889cc2f921600d7ab4258eb9
+Date: 2026-12-12
+Command: node tools/sync-shared.mjs --check
+shared copies: match
+
+Exit code: 0

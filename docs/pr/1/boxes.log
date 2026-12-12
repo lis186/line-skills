@@ -1,0 +1,5 @@
+Source commit: 5f0793accb7c8495889cc2f921600d7ab4258eb9
+Command: node skills/line-richmenu/scripts/preview.mjs skills/line-richmenu/references/templates/six-grid.json --boxes-only docs/pr/1/boxes.json
+boxes=/workspace/wt-line-skills-richmenu/docs/pr/1/boxes.json calibration=unmeasured
+
+Exit code: 0

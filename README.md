@@ -1,4 +1,6 @@
-# line-flex-message-skill
+# line-skills
+
+Formerly **line-flex-message-skill**. Two independently installable skills: `line-flex-message` and `line-richmenu`.
 
 An [Agent Skill](https://agentskills.io) that lets coding agents write [LINE Flex Messages](https://developers.line.biz/en/docs/messaging-api/using-flex-messages/), validate them against LINE's official API, and preview them the way an iPhone shows them — before anything is sent.
 
@@ -9,10 +11,29 @@ An [Agent Skill](https://agentskills.io) that lets coding agents write [LINE Fle
 ## Install
 
 ```sh
-npx skills add lis186/line-flex-message-skill
+npx skills add lis186/line-skills
+# Choose line-flex-message, line-richmenu, or both in the installer.
+# To select explicitly:
+npx skills add lis186/line-skills --skill line-flex-message
+npx skills add lis186/line-skills --skill line-richmenu
 ```
 
 Or copy `skills/line-flex-message/` into your agent's skills directory (for example `~/.claude/skills/line-flex-message` for Claude Code). The skill follows the open Agent Skills format, so any agent that reads `SKILL.md` can use it.
+
+Or copy `skills/line-richmenu/` to `~/.claude/skills/line-richmenu`. Both folders include all runtime code; no repo-relative imports are needed. See [shared-code maintenance](docs/shared-code.md).
+
+## Rich menu
+
+The [line-richmenu skill](skills/line-richmenu/SKILL.md) checks PNG/JPEG headers and tappable areas offline, calls the official rich menu validator, and previews the image with numbered areas and chat bar. It never creates, uploads, deletes, or publishes a menu. Its mobile geometry is **not yet calibrated on a real device**. Rich menu scripts use Node.js built-ins only; Chrome is needed for PNG output.
+
+```sh
+node skills/line-richmenu/scripts/check-image.mjs menu.png richmenu.json
+node skills/line-richmenu/scripts/check-areas.mjs richmenu.json
+node skills/line-richmenu/scripts/validate.mjs richmenu.json
+node skills/line-richmenu/scripts/preview.mjs richmenu.json --image menu.png --device iphone-430 --out preview.png --boxes boxes.json
+```
+
+The following Flex documentation and commands remain applicable.
 
 Requirements: Node.js 22+ (preview and validation), Chrome or Chromium (preview), bash, curl and jq (validation).
 
