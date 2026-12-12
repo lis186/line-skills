@@ -2,9 +2,10 @@
 
 Branch: `add-line-richmenu`.
 Baseline/main starting commit: `db1df4863a6df233e7121252a9c2aba2bfb01942`.
-Implementation and source commit for final evidence: `bc6571200f91f6be117125bb020d4372cae37462`.
-Evidence is committed separately after the implementation; its carrier SHA is available with `git log -1 --format=%H -- docs/pr/add-line-richmenu/EVIDENCE.md`.
-Date: 2026-12-12. Runtime available here: Node v24.22.1; Node 22 was not separately exercised. No dependencies, version bumps, tags, remote changes, real LINE validation, menu creation/upload/deletion or publication.
+Implementation commit: `bc6571200f91f6be117125bb020d4372cae37462`.
+Current tests, mutation probes, image check, preview attempt and boxes generation ran at `5f0793accb7c8495889cc2f921600d7ab4258eb9` (2026-12-12). Product code is unchanged from that commit. `5f0793a` and subsequent evidence commits touch only docs/pr/; see [code-scope.log](code-scope.log) and [verification.log](verification.log). Historical git diff output necessarily retains former evidence paths.
+Evidence is committed separately after the implementation; its carrier SHA is available with `git log -1 --format=%H -- docs/pr/1/EVIDENCE.md`.
+Date: 2026-12-12. Runtime available here: Node v24.22.1; Node 22 was not separately exercised. No dependencies, version bumps, tags, real LINE validation, menu creation/upload/deletion or publication were performed.
 
 ## Baseline before changes
 
@@ -22,6 +23,8 @@ Clean starting HEAD was db1df48, the supplied main baseline. `npm test` ran befo
 The failing suite opens a local fake server, prohibited by the supplied sandbox policy. It is **not run in sandbox** for subsequent checks; no retry of socket tests or permission request was made. This is not evidence that the complete unrestricted baseline passed.
 
 ## Final commands and results
+
+`npm test` without the opt-out was attempted once at the tested SHA — [unrestricted.log](unrestricted.log): exit 1; outer reporter tests 5, pass 3, fail 2, skipped 0. The failing files are `tests/richmenu/validate.test.mjs` and `tests/validate.test.mjs`, which require loopback sockets. The outer reporter only prints file failures, not an EPERM stack. Socket integrations are **not run in sandbox**; these file counts are not individual case counts. No unrestricted success is claimed and no socket retry was made. The reviewer's external result is historical context, not this run's evidence.
 
 `LINE_TEST_NO_LISTEN=1 npm test` — [final.log](final.log):
 
@@ -60,17 +63,18 @@ Additional checks:
 - `node tools/sync-shared.mjs --check`: **match**, [sync.log](sync.log). Standalone copied-folder imports/rendering and boxes generation are also tested.
 - `git diff --stat db1df48 -- tests/data/golden`: **empty**, [golden-diff.log](golden-diff.log). Flex preview, validator and renderer source are byte-identical to baseline; only metadata and unused vendored libraries were added to that skill.
 - `git diff --check`: clean, [diff-check.log](diff-check.log).
-- `node skills/line-richmenu/scripts/check-image.mjs docs/pr/add-line-richmenu/menu-fixture.png skills/line-richmenu/references/templates/six-grid.json`: PNG 2500×1686, 23966 bytes, **0 issues**, [image.log](image.log). Header checks do not prove decoding/integrity.
+- `node skills/line-richmenu/scripts/check-image.mjs docs/pr/1/menu-fixture.png skills/line-richmenu/references/templates/six-grid.json`: PNG 2500×1686, 23966 bytes, **0 issues**, [image.log](image.log). Header checks do not prove decoding/integrity.
 - `LINE_VALIDATE_NO_STORE=1 LINE_VALIDATE_TOKEN= node skills/line-richmenu/scripts/validate.mjs skills/line-richmenu/references/templates/six-grid.json`: **valid=skipped**, acceptance NOT verified, [skip.log](skip.log).
 
 ## Preview evidence and limitation
 
-`node skills/line-richmenu/scripts/preview.mjs skills/line-richmenu/references/templates/six-grid.json --image docs/pr/add-line-richmenu/menu-fixture.png --out docs/pr/add-line-richmenu/preview.png --boxes docs/pr/add-line-richmenu/boxes.json` was attempted once during implementation, using the source later committed as bc65712. Exact result: `preview=error reason=Chrome exited or pipe failed` ([preview.log](preview.log)). No screenshot was produced, and there is no stale preview.png. **PNG capture / visual UI verification is not completed in this sandbox.** No Chrome flags weakening its sandbox were added and the attempt was not repeated.
+The implementation-time attempt on source later committed as bc65712 failed with `preview=error reason=Chrome exited or pipe failed`. The current attempt at `5f0793accb7c8495889cc2f921600d7ab4258eb9` used:
 
-Geometry command on source commit bc65712:
-`node skills/line-richmenu/scripts/preview.mjs skills/line-richmenu/references/templates/six-grid.json --boxes-only docs/pr/add-line-richmenu/boxes.json`.
+`node skills/line-richmenu/scripts/preview.mjs skills/line-richmenu/references/templates/six-grid.json --image docs/pr/1/menu-fixture.png --out docs/pr/1/preview.png --boxes docs/pr/1/boxes.json`
 
-[boxes.json](boxes.json) includes a sourceCommit attribution added after generation and has six areas, 430pt image width, ~289.992pt image height and assumed 50pt bar, total raster CSS height 340. [menu-fixture.png](menu-fixture.png) is an original synthetic input image, **not a preview screenshot**. Boxes, warning policies and inert hostile content are tested. Rich menu has **no real-device calibration**; neither iPhone nor Android accuracy is claimed.
+Current result: **exit 2**, exact output `preview=error reason=Chrome exited or pipe failed` ([preview.log](preview.log)). No PNG was produced: dimensions, bytes and visual inspection are unavailable. PNG capture remains **not completed in this sandbox**. No Chrome flags weakening its sandbox were added; no reviewer PNG was copied. The external reviewer reported a successful capture, but that artifact is not evidence produced by this run.
+
+The failed capture deletes boxes before Chrome runs, so geometry was regenerated separately at the same tested SHA using `node skills/line-richmenu/scripts/preview.mjs skills/line-richmenu/references/templates/six-grid.json --boxes-only docs/pr/1/boxes.json` (exit 0, [boxes.log](boxes.log)). [boxes.json](boxes.json) is unmodified command output; attribution is in the log. It has six areas, 430pt width, ~289.992pt image height, assumed 50pt bar and total CSS height 340. [menu-fixture.png](menu-fixture.png) is a synthetic input, not a screenshot. No real-device calibration or accuracy is claimed.
 
 ## Specifications
 
@@ -86,10 +90,10 @@ Unverified/local policies: exact emoji/combining/surrogate counting for rich men
 
 ## PR / publication status
 
-No PR link: push was not attempted because this session's explicit launcher policy says **“git push/fetch/gc/config/worktree are not available.”** This is an environment restriction, not a newly observed GitHub 403. The supplied historical 403 is not reused as a current error. No other credential/token/workaround was attempted; origin was untouched. [PR.md](PR.md) contains the prepared draft description.
+Existing **draft PR #1**: https://github.com/lis186/line-skills/pull/1 (supplied dispatch context). This task does not create another PR, change draft state or merge. [PR.md](PR.md) is the updated local description; it has not been applied remotely.
 
-Initial commit attempt failed with `Author identity unknown` / `fatal: unable to auto-detect email address`; the commit then succeeded using process-local Codex author/committer environment variables, without git config. The post-commit packed-refs.lock warning accompanied exit 0, as documented by the launcher.
+Push to `origin add-line-richmenu` was attempted; exact result and exit code are in [push.log](push.log). No alternate credentials or network workaround were used.
 
 ## WAITING FOR APPROVAL
 
-On an authorized machine, push this local branch and create a **draft** PR against main using PR.md. Complete socket integrations and capture/review a PNG preview there. Claude cross-review and any real-device calibration remain external follow-up; no other agent was contacted. No interactive request is pending in this unattended run.
+On a machine supporting Chrome and loopback sockets, generate and inspect the missing preview PNG and run unrestricted `npm test`; do not treat 58 skipped cases as passing. Publish the local evidence commits when network access is available and update the existing draft PR description. Owner merge decision remains pending after these fixes; this run never merges or marks the PR ready.

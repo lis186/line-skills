@@ -1,0 +1,9 @@
+Source commit: 5f0793accb7c8495889cc2f921600d7ab4258eb9
+Date: 2026-12-12
+Command: node skills/line-richmenu/scripts/preview.mjs skills/line-richmenu/references/templates/six-grid.json --image docs/pr/1/menu-fixture.png --out docs/pr/1/preview.png --boxes docs/pr/1/boxes.json
+preview=error reason=Chrome exited or pipe failed
+
+Exit code: 2
+PNG result: docs/pr/1/preview.png does not exist; dimensions and byte size unavailable. Visual inspection unavailable.
+Earlier implementation attempt (source later committed as bc6571200f91f6be117125bb020d4372cae37462) also returned: preview=error reason=Chrome exited or pipe failed
+No Chrome sandbox flags changed; no PNG copied or fabricated. boxes.json was removed by the failed preview command, then regenerated separately with --boxes-only; see boxes.log.

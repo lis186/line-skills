@@ -1,0 +1,31 @@
+Source commit: 5f0793accb7c8495889cc2f921600d7ab4258eb9
+Date: 2026-12-12
+Command: npm test
+npm notice run test
+npm notice run node tools/sync-shared.mjs --check && node --test tests/*.test.mjs tests/richmenu/*.test.mjs
+shared copies: match
+✔ tests/golden.test.mjs (165.774426ms)
+✔ tests/richmenu/core.test.mjs (79.678566ms)
+✖ tests/richmenu/validate.test.mjs (97.515362ms)
+✔ tests/security.test.mjs (93.756247ms)
+✖ tests/validate.test.mjs (170.981651ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.249185
+
+✖ failing tests:
+
+test at tests/richmenu/validate.test.mjs:1:1
+✖ tests/richmenu/validate.test.mjs (97.515362ms)
+  'test failed'
+
+test at tests/validate.test.mjs:1:1
+✖ tests/validate.test.mjs (170.981651ms)
+  'test failed'
+
+Exit code: 1

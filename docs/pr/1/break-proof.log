@@ -1,4 +1,8 @@
-Source commit: bc6571200f91f6be117125bb020d4372cae37462
+Source commit: 5f0793accb7c8495889cc2f921600d7ab4258eb9
+Date: 2026-12-12
+Command: node tools/richmenu-break-proof.mjs
 PASS: area-count mutation detected (21 areas wrongly accepted by mutated checker)
 PASS: redirect-policy mutation detected by transport contract
 probes=2 pass=2 fail=0; original files unchanged
+
+Exit code: 0

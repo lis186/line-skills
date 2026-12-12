@@ -1,0 +1,14 @@
+Source commit: 5f0793accb7c8495889cc2f921600d7ab4258eb9
+Command: node skills/line-richmenu/scripts/check-image.mjs docs/pr/1/menu-fixture.png skills/line-richmenu/references/templates/six-grid.json
+{
+  "format": "png",
+  "width": 2500,
+  "height": 1686,
+  "bytes": 23966,
+  "issues": [],
+  "warnings": [
+    "Header checks only: image decoding/integrity is not verified."
+  ]
+}
+
+Exit code: 0

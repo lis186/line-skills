@@ -1,0 +1,5 @@
+Source commit at initial push attempt: 5f0793accb7c8495889cc2f921600d7ab4258eb9 (evidence edits uncommitted)
+Command: git push origin add-line-richmenu
+fatal: unable to access 'https://github.com/lis186/line-skills.git/': Could not resolve host: github.com
+Exit code: 128
+No credentials or workaround attempted.

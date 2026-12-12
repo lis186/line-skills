@@ -1,0 +1,4 @@
+Source commit: 5f0793accb7c8495889cc2f921600d7ab4258eb9 with evidence-only working changes
+Command: git diff --check
+Output: empty
+Exit code: 0
