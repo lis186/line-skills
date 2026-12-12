@@ -1,0 +1,118 @@
+Evidence inspected at commit: 4f5f93e62a137c9297977e5d9f6584e2cb547e2f
+Tests and preview attempt source: 5f0793accb7c8495889cc2f921600d7ab4258eb9
+The later audit carrier commit only adds this log and updates push.log under docs/pr/1/.
+Historical note: verbatim diff stats retain old evidence paths. Only historical git-output logs match the former path; no active links or commands use it.
+
+$ git diff --stat 5f0793a HEAD
+ docs/pr/{add-line-richmenu => 1}/EVIDENCE.md      |  26 +-
+ docs/pr/1/PR.md                                   |  13 +
+ docs/pr/{add-line-richmenu => 1}/baseline.log     |   0
+ docs/pr/{add-line-richmenu => 1}/boxes.json       |   1 -
+ docs/pr/1/boxes.log                               |   5 +
+ docs/pr/{add-line-richmenu => 1}/break-proof.log  |   6 +-
+ docs/pr/1/code-scope.log                          |  23 ++
+ docs/pr/1/detailed.log                            | 399 ++++++++++++++++++++++
+ docs/pr/1/diff-check.log                          |   4 +
+ docs/pr/1/final.log                               |  21 ++
+ docs/pr/1/golden-diff.log                         |   4 +
+ docs/pr/1/golden.log                              | 314 +++++++++++++++++
+ docs/pr/1/image.log                               |  14 +
+ docs/pr/{add-line-richmenu => 1}/menu-fixture.png | Bin
+ docs/pr/1/preview.log                             |   9 +
+ docs/pr/1/push.log                                |   5 +
+ docs/pr/1/security.log                            |  19 ++
+ docs/pr/{add-line-richmenu => 1}/skip.log         |   0
+ docs/pr/1/sync.log                                |   6 +
+ docs/pr/1/unrestricted.log                        |  31 ++
+ docs/pr/add-line-richmenu/PR.md                   |  11 -
+ docs/pr/add-line-richmenu/boxes.log               |   2 -
+ docs/pr/add-line-richmenu/detailed.log            | 395 ---------------------
+ docs/pr/add-line-richmenu/diff-check.log          |   1 -
+ docs/pr/add-line-richmenu/final.log               |  17 -
+ docs/pr/add-line-richmenu/golden-diff.log         |   1 -
+ docs/pr/add-line-richmenu/golden.log              | 310 -----------------
+ docs/pr/add-line-richmenu/image.log               |  11 -
+ docs/pr/add-line-richmenu/preview.log             |   2 -
+ docs/pr/add-line-richmenu/security.log            |  15 -
+ docs/pr/add-line-richmenu/sync.log                |   2 -
+ 31 files changed, 887 insertions(+), 780 deletions(-)
+Exit code: 0
+
+$ git diff --stat bc65712 HEAD
+ docs/pr/1/EVIDENCE.md      |  99 +++++++++++
+ docs/pr/1/PR.md            |  13 ++
+ docs/pr/1/baseline.log     |  20 +++
+ docs/pr/1/boxes.json       |  60 +++++++
+ docs/pr/1/boxes.log        |   5 +
+ docs/pr/1/break-proof.log  |   8 +
+ docs/pr/1/code-scope.log   |  23 +++
+ docs/pr/1/detailed.log     | 399 +++++++++++++++++++++++++++++++++++++++++++++
+ docs/pr/1/diff-check.log   |   4 +
+ docs/pr/1/final.log        |  21 +++
+ docs/pr/1/golden-diff.log  |   4 +
+ docs/pr/1/golden.log       | 314 +++++++++++++++++++++++++++++++++++
+ docs/pr/1/image.log        |  14 ++
+ docs/pr/1/menu-fixture.png | Bin 0 -> 23966 bytes
+ docs/pr/1/preview.log      |   9 +
+ docs/pr/1/push.log         |   5 +
+ docs/pr/1/security.log     |  19 +++
+ docs/pr/1/skip.log         |   2 +
+ docs/pr/1/sync.log         |   6 +
+ docs/pr/1/unrestricted.log |  31 ++++
+ 20 files changed, 1056 insertions(+)
+Exit code: 0
+
+$ git diff --name-only 5f0793a HEAD -- skills/ shared/ tools/ tests/
+Exit code: 0
+
+$ git diff --check
+Exit code: 0
+
+$ git ls-files | grep -ci agentflow
+0
+Exit code: 1
+
+$ git ls-tree -r --name-only HEAD docs/pr/1/
+docs/pr/1/EVIDENCE.md
+docs/pr/1/PR.md
+docs/pr/1/baseline.log
+docs/pr/1/boxes.json
+docs/pr/1/boxes.log
+docs/pr/1/break-proof.log
+docs/pr/1/code-scope.log
+docs/pr/1/detailed.log
+docs/pr/1/diff-check.log
+docs/pr/1/final.log
+docs/pr/1/golden-diff.log
+docs/pr/1/golden.log
+docs/pr/1/image.log
+docs/pr/1/menu-fixture.png
+docs/pr/1/preview.log
+docs/pr/1/push.log
+docs/pr/1/security.log
+docs/pr/1/skip.log
+docs/pr/1/sync.log
+docs/pr/1/unrestricted.log
+Exit code: 0
+
+$ git grep -n docs/pr/add-line-richmenu -- docs/ skills/ README.md
+docs/pr/1/code-scope.log:4: docs/pr/add-line-richmenu/EVIDENCE.md      |  95 +++++++
+docs/pr/1/code-scope.log:5: docs/pr/add-line-richmenu/PR.md            |  11 +
+docs/pr/1/code-scope.log:6: docs/pr/add-line-richmenu/baseline.log     |  20 ++
+docs/pr/1/code-scope.log:7: docs/pr/add-line-richmenu/boxes.json       |  61 +++++
+docs/pr/1/code-scope.log:8: docs/pr/add-line-richmenu/boxes.log        |   2 +
+docs/pr/1/code-scope.log:9: docs/pr/add-line-richmenu/break-proof.log  |   4 +
+docs/pr/1/code-scope.log:10: docs/pr/add-line-richmenu/detailed.log     | 395 +++++++++++++++++++++++++++++
+docs/pr/1/code-scope.log:11: docs/pr/add-line-richmenu/diff-check.log   |   1 +
+docs/pr/1/code-scope.log:12: docs/pr/add-line-richmenu/final.log        |  17 ++
+docs/pr/1/code-scope.log:13: docs/pr/add-line-richmenu/golden-diff.log  |   1 +
+docs/pr/1/code-scope.log:14: docs/pr/add-line-richmenu/golden.log       | 310 ++++++++++++++++++++++
+docs/pr/1/code-scope.log:15: docs/pr/add-line-richmenu/image.log        |  11 +
+docs/pr/1/code-scope.log:16: docs/pr/add-line-richmenu/menu-fixture.png | Bin 0 -> 23966 bytes
+docs/pr/1/code-scope.log:17: docs/pr/add-line-richmenu/preview.log      |   2 +
+docs/pr/1/code-scope.log:18: docs/pr/add-line-richmenu/security.log     |  15 ++
+docs/pr/1/code-scope.log:19: docs/pr/add-line-richmenu/skip.log         |   2 +
+docs/pr/1/code-scope.log:20: docs/pr/add-line-richmenu/sync.log         |   2 +
+Exit code: 0
+
+Agentflow count 0 uses grep exit 1 (no matching tracked filenames). No product code diff. Review remains untracked and untouched.
